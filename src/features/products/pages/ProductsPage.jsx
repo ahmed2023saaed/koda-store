@@ -1,8 +1,57 @@
-export default function ProductsPage() {
-  return (
-    <div className="mx-auto max-w-7xl px-4 py-8">
-      <h1 className="text-2xl font-semibold text-slate-900">Products</h1>
-      <p className="mt-2 text-sm text-slate-500">Grid + filters + search — useQuery.</p>
-    </div>
-  );
+import { useState } from 'react'
+import Filters from '../components/Filters'
+import ProductGrid from '../components/ProductGrid'
+
+const initialFilters = {
+  search: '',
+  category: '',
+  minPrice: '',
+  maxPrice: '',
+  sort: '',
 }
+
+function ProductsPage() {
+  const [filters, setFilters] = useState(initialFilters)
+
+  const update = (key, value) =>
+    setFilters((prev) => ({ ...prev, [key]: value }))
+
+  return (
+    <div className="mx-auto max-w-7xl p-6">
+      <div className="relative mb-6">
+        <svg
+          className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-400"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+        >
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" />
+        </svg>
+        <input
+          value={filters.search}
+          onChange={(e) => update('search', e.target.value)}
+          placeholder="Search products..."
+          className="w-full rounded-xl border border-gray-200 bg-white py-3 pl-12 pr-4 outline-none transition focus:border-blue-500"
+        />
+      </div>
+
+      <div className="flex gap-6">
+        <aside className="w-64 shrink-0">
+          <Filters
+            filters={filters}
+            onChange={update}
+            onClear={() => setFilters(initialFilters)}
+          />
+        </aside>
+
+        <main className="flex-1">
+          <ProductGrid filters={filters} />
+        </main>
+      </div>
+    </div>
+  )
+}
+
+export default ProductsPage
