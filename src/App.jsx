@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { Toaster } from "react-hot-toast";
 
@@ -9,10 +9,22 @@ import { Register, VerifyOTP, Login } from "./routes/lazyPages";
 import { useAuthStore } from "./store";
 
 export default function App() {
+  const [authReady, setAuthReady] = useState(false);
   const loadUser = useAuthStore((s) => s.loadUser);
 
+  // useEffect(() => {
+  //   loadUser();
+  // }, [loadUser]);
   useEffect(() => {
-    loadUser();
+    let isMounted = true;
+
+    loadUser().finally(() => {
+      if (isMounted) setAuthReady(true);
+    });
+
+    return () => {
+      isMounted = false;
+    };
   }, [loadUser]);
 
   return (
@@ -34,7 +46,7 @@ export default function App() {
         <Route path={ROUTES.LOGIN} element={<Login />} />
 
         {/* App — wrapped in Layout */}
-        <Route element={<Layout />}>
+        <Route element={<Layout authReady={authReady} />}>
           <Route path="*" element={<AppRoutes />} />
         </Route>
       </Routes>
