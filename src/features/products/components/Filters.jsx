@@ -6,7 +6,7 @@ const categories = [
 
 function Filters({ filters, onChange, onClear }) {
   return (
-    <div className="space-y-8">
+    <div className="flex flex-wrap gap-x-5 gap-y-2 lg:flex-col">
       <div>
         <h3 className="mb-3 text-lg font-semibold">Category</h3>
         <div className="space-y-2">

@@ -37,8 +37,8 @@ function ProductsPage() {
         />
       </div>
 
-      <div className="flex gap-6">
-        <aside className="w-64 shrink-0">
+     <div className="flex flex-col gap-6 lg:flex-row">
+  <aside className="w-full lg:w-64 lg:shrink-0">
           <Filters
             filters={filters}
             onChange={update}
@@ -46,7 +46,7 @@ function ProductsPage() {
           />
         </aside>
 
-        <main className="flex-1">
+        <main className="min-w-0 flex-1">
           <ProductGrid filters={filters} />
         </main>
       </div>

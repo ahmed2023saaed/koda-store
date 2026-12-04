@@ -87,12 +87,12 @@ function ProductCard({ product, isWishlisted = false, onToggleWishlist }) {
 
         <RatingStars rating={product.averageRating} count={product.numReviews} />
 
-        <div className="mt-auto flex items-baseline gap-2 pt-2">
-          <span className="text-xl font-bold text-brand-600">
+        <div className="mt-auto flex flex-wrap items-baseline gap-x-2 pt-2">
+          <span className="whitespace-nowrap text-xl font-bold text-brand-600">
             {formatPrice(currentPrice)}
           </span>
           {hasDiscount && (
-            <del className="text-sm text-gray-400">{formatPrice(product.price)}</del>
+            <del className="whitespace-nowrap text-sm text-gray-400">{formatPrice(product.price)}</del>
           )}
         </div>
 
