@@ -1,3 +1,12 @@
+import { useState } from 'react'
+import { ChevronDown } from 'lucide-react'
+
+const sortOptions = [
+  { label: 'Default', value: '' },
+  { label: 'Price: Low to High', value: 'price_asc' },
+  { label: 'Price: High to Low', value: 'price_desc' },
+  { label: 'Top Rated', value: 'rating' },
+]
 const categories = [
   { label: 'All', value: '' },
   { label: 'Electronics', value: 'electronics' },
@@ -5,11 +14,13 @@ const categories = [
 ]
 
 function Filters({ filters, onChange, onClear }) {
+  const [sortOpen, setSortOpen] = useState(false)
+const currentSort = sortOptions.find((o) => o.value === filters.sort)
   return (
-    <div className="flex flex-wrap gap-x-5 gap-y-2 lg:flex-col">
+    <div className="flex flex-col gap-4">
       <div>
-        <h3 className="mb-3 text-lg font-semibold">Category</h3>
-        <div className="space-y-2">
+        <h3 className="mb-2 text-base font-semibold">Category</h3>
+        <div className="space-y-1.5">
           {categories.map((c) => (
             <label key={c.label} className="flex cursor-pointer items-center gap-3">
               <input
@@ -49,16 +60,34 @@ function Filters({ filters, onChange, onClear }) {
 
       <div>
         <h3 className="mb-3 text-lg font-semibold">Sort By</h3>
-        <select
-          value={filters.sort}
-          onChange={(e) => onChange('sort', e.target.value)}
-          className="w-full rounded-lg border border-gray-200 bg-white p-2 outline-none transition focus:border-blue-500"
+       <div className="relative">
+  <button
+    type="button"
+    onClick={() => setSortOpen((v) => !v)}
+    className="flex w-full items-center justify-between rounded-lg border border-gray-200 bg-white p-2"
+  >
+    {currentSort?.label}
+    <ChevronDown size={16} />
+  </button>
+
+  {sortOpen && (
+    <ul className="absolute bottom-full z-10 mb-1 w-full overflow-hidden rounded-lg border border-gray-200 bg-white shadow-md">
+      {sortOptions.map((o) => (
+        <li
+          key={o.value}
+          onClick={() => {
+            onChange('sort', o.value)
+            setSortOpen(false)
+          }}
+          className={`cursor-pointer px-3 py-1.5 text-sm hover:bg-blue-500 hover:text-white
+            ${filters.sort === o.value ? 'bg-blue-500 text-white' : ''}`}
         >
-          <option value="">Default</option>
-          <option value="price_asc">Price: Low to High</option>
-          <option value="price_desc">Price: High to Low</option>
-          <option value="rating">Top Rated</option>
-        </select>
+          {o.label}
+        </li>
+      ))}
+    </ul>
+  )}
+</div>
       </div>
 
       <button
