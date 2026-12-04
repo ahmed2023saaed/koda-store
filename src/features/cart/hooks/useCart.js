@@ -1,0 +1,17 @@
+
+
+
+import { useQuery } from "@tanstack/react-query";
+import { getCart } from "../services/cartService";
+
+function useCart(enabled = true) {
+  return useQuery({
+    queryKey: ["cart"],
+    queryFn: getCart,
+    enabled,
+  });
+}
+
+export default useCart;
+
+
