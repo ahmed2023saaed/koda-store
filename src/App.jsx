@@ -12,9 +12,7 @@ export default function App() {
   const [authReady, setAuthReady] = useState(false);
   const loadUser = useAuthStore((s) => s.loadUser);
 
-  // useEffect(() => {
-  //   loadUser();
-  // }, [loadUser]);
+
   useEffect(() => {
     let isMounted = true;
 

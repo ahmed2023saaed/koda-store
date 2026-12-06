@@ -23,7 +23,7 @@ function CartItem({
     }
 
     return (
-        <div className="flex flex-row items-center gap-3 border-b border-gray-200 py-6">
+        <div className="flex flex-row items-center gap-3 border-b border-gray-200 py-6 dark:border-slate-700">
 
             {/* Product information */}
             <div className="flex flex-1 items-center gap-4">
@@ -35,12 +35,12 @@ function CartItem({
                 />
 
                 <div className="flex flex-col gap-2">
-                    <h3 className="text-base font-semibold text-gray-900">
+                    <h3 className="text-base font-semibold text-gray-900 dark:text-white">
                         {item.name}
                     </h3>
 
-                    <p className="text-xs text-gray-500">
-                        {formatPrice(item.price)} / item
+                    <p className="text-sm text-brand-600">
+                        {formatPrice(item.price)} 
                     </p>
 
                     {/* Quantity controls */}
@@ -50,12 +50,12 @@ function CartItem({
                             type="button"
                             onClick={handleDecrease}
                             disabled={item.quantity <= 1 || isUpdating || isRemoving}
-                            className="rounded-md border border-gray-300 px-3 py-1.5 text-xs transition hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-40"
+                            className="rounded-md border border-gray-300 px-3 py-1.5 text-xs text-gray-700 transition hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-700"
                         >
                             −
                         </button>
 
-                        <span className="min-w-10 text-center text-xs font-medium">
+                        <span className="min-w-10 text-center text-xs font-medium text-gray-900 dark:text-white">
                             {item.quantity}
                         </span>
 
@@ -63,7 +63,7 @@ function CartItem({
                             type="button"
                             onClick={handleIncrease}
                             disabled={isUpdating || isRemoving}
-                            className="rounded-md border border-gray-300 px-3 py-1.5 text-xs transition hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-40"
+                            className="rounded-md border border-gray-300 px-3 py-1.5 text-xs text-gray-700 transition hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-700"
                         >
                             +
                         </button>
@@ -80,7 +80,7 @@ function CartItem({
                     onClick={() => onRemove(item.product)}
                     disabled={isRemoving || isUpdating}
                     aria-label={`Remove ${item.name} from cart`}
-                    className="rounded-lg p-2 text-red-500 transition hover:bg-red-50 disabled:opacity-50"
+                    className="rounded-lg p-2 text-red-500 transition hover:bg-red-50 disabled:opacity-50 dark:text-red-400 dark:hover:bg-red-950"
                 >
                     <svg
                         xmlns="http://www.w3.org/2000/svg"
@@ -101,7 +101,7 @@ function CartItem({
                     </svg>
                 </button>
 
-                <p className="text-sm font-bold text-gray-900">
+                <p className="text-sm font-bold text-gray-900 dark:text-white">
                     {formatPrice(item.price * item.quantity)}
                 </p>
 
