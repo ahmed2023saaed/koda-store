@@ -9,14 +9,14 @@ export default function AuthLayout({ title, subtitle, children, footer }) {
             <Zap className="h-7 w-7" />
             <span className="text-2xl font-bold">Koda Store</span>
           </div>
-          <h1 className="text-xl font-semibold text-slate-900">{title}</h1>
-          {subtitle && <p className="text-sm text-slate-500">{subtitle}</p>}
+          <h1 className="text-xl font-semibold text-slate-900 dark:text-white">{title}</h1>
+          {subtitle && <p className="text-sm text-slate-500 dark:text-slate-400">{subtitle}</p>}
         </div>
 
-        <div className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200 sm:p-6">
+        <div className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-700 sm:p-6">
           {children}
           {footer && (
-            <p className="mt-5 text-center text-sm text-slate-500">{footer}</p>
+            <p className="mt-5 text-center text-sm text-slate-500 dark:text-slate-400">{footer}</p>
           )}
         </div>
       </div>
