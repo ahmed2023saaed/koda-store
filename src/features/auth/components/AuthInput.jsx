@@ -12,7 +12,7 @@ export default function AuthInput({ id, label, icon: Icon, ...props }) {
           id={id}
           name={id}
           {...props}
-          className={`w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pr-4 outline-none transition focus:border-brand-500 focus:bg-white focus:ring-brand-100 ${
+          className={`w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pr-4 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-500 focus:bg-white ${
             Icon ? 'pl-11' : 'pl-4'
           }`}
         />

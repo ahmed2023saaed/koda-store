@@ -36,15 +36,15 @@ function ProductCard({ product, isWishlisted = false, onToggleWishlist }) {
   toast.success(isWishlisted ? 'Removed from wishlist' : 'Added to wishlist')
 }
   return (
-    <div className="group flex flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
-      <div className="relative bg-gray-50">
+    <div className="group flex flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg dark:border-slate-700 dark:bg-slate-900">
+      <div className={`relative ${inStock ? 'bg-slate-100 dark:bg-slate-800' : 'bg-gray-300 dark:bg-slate-900'}`}>
         <div className="absolute inset-x-3 top-3 z-10 flex items-center justify-between">
-          <span className="rounded-full bg-brand-50 px-3 py-1 text-xs text-brand-700">
+          <span className="rounded-full bg-brand-50 px-3 py-1 text-xs text-brand-700 dark:bg-slate-800 dark:text-brand-400">
             {product.category}
           </span>
           <div className="flex items-center gap-2">
             {hasDiscount && (
-              <span className="rounded-full bg-red-50 px-2 py-1 text-xs text-red-500">
+              <span className="rounded-full bg-red-50 px-2 py-1 text-xs text-red-500 dark:bg-red-950 dark:text-red-400">
                 -{discountPercent}%
               </span>
             )}
@@ -52,7 +52,7 @@ function ProductCard({ product, isWishlisted = false, onToggleWishlist }) {
          type="button"
          onClick={handleToggleWishlist}
          aria-label="Toggle wishlist"
-        className={`flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-white text-lg shadow ${
+        className={`flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-white dark:bg-slate-800 text-lg shadow ${
          isWishlisted ? 'text-red-500' : 'text-gray-400'
         }`}
 >
@@ -72,16 +72,16 @@ function ProductCard({ product, isWishlisted = false, onToggleWishlist }) {
         </Link>
 
         {!inStock && (
-          <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-gray-400/50">
-            <span className="rounded-full bg-white px-3 py-1 text-sm text-red-500">
+          <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+            <span className="rounded-full bg-white px-3 py-1 text-sm text-red-500 shadow dark:bg-slate-900 dark:text-red-400">
               Out of Stock
             </span>
           </div>
         )}
       </div>
 
-      <div className="flex flex-1 flex-col gap-2 p-4 border-t border-gray-100">
-        <Link to={`/products/${product._id}`} className="line-clamp-2 font-medium">
+      <div className="flex flex-1 flex-col gap-2 p-4 border-t border-gray-100 dark:border-slate-700">
+        <Link to={`/products/${product._id}`} className="line-clamp-2 font-medium dark:text-white">
           {product.name}
         </Link>
 
@@ -100,7 +100,7 @@ function ProductCard({ product, isWishlisted = false, onToggleWishlist }) {
           type="button"
           disabled={!inStock || adding}
           onClick={handleAddToCart}
-          className="mt-2 flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-brand-600 py-2 text-white transition hover:bg-brand-700 disabled:cursor-not-allowed disabled:bg-gray-200 disabled:text-gray-400"
+          className="mt-2 flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-brand-600 py-2 text-white transition hover:bg-brand-700 disabled:cursor-not-allowed disabled:bg-gray-200 disabled:text-gray-400 dark:disabled:bg-slate-700 dark:disabled:text-slate-400"
         >
           {adding && (
             <span className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
