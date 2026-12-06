@@ -25,13 +25,13 @@ const authStore = create(
 
       register: async (payload) => {
         set({ loading: true });
-        try { return await api.post("/auth/register", payload); }
+        try { return await api.post("/auth/register/send-otp", payload); }
         finally { set({ loading: false }); }
       },
 
       verifyOTP: async (payload) => {
         set({ loading: true });
-        try { return await api.post("/auth/verify-otp", payload); }
+        try { return await api.post("/auth/register/verify-otp", payload); }
         finally { set({ loading: false }); }
       },
 
