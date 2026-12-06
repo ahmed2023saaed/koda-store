@@ -128,10 +128,10 @@ function CartPage() {
     null;
 
   return (
-    <div className="w-full px-6 py-3 sm:px-8 lg:px-12">
+    <div className="w-full bg-slate-50 px-6 py-3 text-gray-900 dark:bg-slate-950 dark:text-slate-100 sm:px-8 lg:px-12">
       {hasItems && (
         <div className="mb-5">
-          <h2 className="text-xl font-bold text-gray-900">
+          <h2 className="mt-4 text-xl font-bold text-gray-900 dark:text-white">
             Shopping Cart
           </h2>
         </div>
@@ -139,7 +139,7 @@ function CartPage() {
 
       {!hasItems ? (
         <div className="flex min-h-[55vh] flex-col items-center justify-center px-6 text-center">
-          <div className="mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-blue-50">
+          <div className="mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-blue-50 dark:bg-blue-950">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="38"
@@ -158,22 +158,22 @@ function CartPage() {
             </svg>
           </div>
 
-          <h2 className="mb-3 text-xl font-semibold text-gray-900">
+          <h2 className="mb-3 text-xl font-semibold text-gray-900 dark:text-white">
             Your cart is empty
           </h2>
 
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-gray-500 dark:text-slate-400">
             Looks like you haven't added anything to your cart yet.
           </p>
 
-          <p className="mb-6 text-sm text-gray-500">
+          <p className="text-sm text-gray-500 dark:text-slate-400">
             Start shopping and find something you love.
           </p>
 
           <button
             type="button"
             onClick={handleContinueShopping}
-            className="mt-4 rounded-lg bg-blue-700 px-7 py-3 text-sm font-semibold text-white transition hover:bg-blue-800"
+            className="mt-4 inline-flex items-center justify-center rounded-lg bg-blue-700 px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-blue-800 hover:shadow-md active:scale-95 dark:bg-blue-600 dark:hover:bg-blue-500"
           >
             Start Shopping
           </button>
@@ -211,7 +211,7 @@ function CartPage() {
           </div>
 
           {/* Right section */}
-          <div className="lg:sticky lg:top-6">
+          <div >
             <OrderSummary
               subtotal={subtotal}
               discountAmount={discountAmount}

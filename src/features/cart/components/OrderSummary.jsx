@@ -1,4 +1,5 @@
 
+
 function OrderSummary({
     subtotal = 0,
     discountAmount = 0,
@@ -31,18 +32,18 @@ function OrderSummary({
         typeof coupon === 'string' ? coupon : coupon?.code
 
     return (
-        <div className="rounded-xl border border-gray-200 bg-white p-6">
-
-            <h3 className="mb-6 text-lg font-bold text-gray-900">
+        <div className="rounded-xl border border-gray-200 bg-white p-6 dark:border-slate-700 dark:bg-slate-900">
+            <h3 className="mb-6 text-lg font-bold text-gray-900 dark:text-white">
                 Order Summary
             </h3>
 
             <div className="space-y-4">
-
                 {/* Subtotal */}
                 <div className="flex justify-between gap-4">
-                    <span className="text-sm text-gray-600">Subtotal</span>
-                    <span className="text-sm font-medium text-gray-900">
+                    <span className="text-sm text-gray-600 dark:text-slate-400">
+                        Subtotal
+                    </span>
+                    <span className="text-sm font-medium text-gray-900 dark:text-white">
                         {formatPrice(subtotal)}
                     </span>
                 </div>
@@ -50,11 +51,11 @@ function OrderSummary({
                 {/* Discount */}
                 {couponCode && (
                     <div className="flex justify-between gap-4">
-                        <span className="text-sm text-green-700">
+                        <span className="text-sm text-green-700 dark:text-green-400">
                             Discount ({couponCode})
                         </span>
 
-                        <span className=" text-sm font-semibold text-green-700">
+                        <span className="text-sm font-semibold text-green-700 dark:text-green-400">
                             -{formatPrice(discountAmount)}
                         </span>
                     </div>
@@ -62,34 +63,37 @@ function OrderSummary({
 
                 {/* Shipping */}
                 <div className="flex justify-between gap-4">
-                    <span className=" text-sm text-gray-600">Shipping</span>
+                    <span className="text-sm text-gray-600 dark:text-slate-400">
+                        Shipping
+                    </span>
 
-                    <span className="text-sm font-medium text-gray-900">
+                    <span className="text-sm font-medium text-gray-900 dark:text-white">
                         {shipping === 0 ? 'Free' : formatPrice(shipping)}
                     </span>
                 </div>
 
                 {/* VAT */}
                 <div className="flex justify-between gap-4">
-                    <span className="text-sm text-gray-600">VAT (14%)</span>
+                    <span className="text-sm text-gray-600 dark:text-slate-400">
+                        VAT (14%)
+                    </span>
 
-                    <span className="text-sm font-medium text-gray-900">
+                    <span className="text-sm font-medium text-gray-900 dark:text-white">
                         {formatPrice(tax)}
                     </span>
                 </div>
 
-                <div className="border-t border-gray-200 pt-4">
+                <div className="border-t border-gray-200 pt-4 dark:border-slate-700">
                     <div className="flex justify-between gap-4">
-                        <span className="text-base font-bold text-gray-900">
+                        <span className="text-base font-bold text-gray-900 dark:text-white">
                             Total
                         </span>
 
-                        <span className="text-lg font-bold text-gray-900">
+                        <span className="text-lg font-bold text-brand-600">
                             {formatPrice(total)}
                         </span>
                     </div>
                 </div>
-
             </div>
 
             {/* Checkout button */}
@@ -97,7 +101,7 @@ function OrderSummary({
                 type="button"
                 onClick={onProceedToCheckout}
                 disabled={!hasItems}
-                className="mt-7 w-full rounded-lg text-sm bg-blue-700 px-5 py-3 font-semibold text-white transition hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-50"
+                className="mt-7 w-full rounded-lg bg-blue-700 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-50"
             >
                 Proceed to Checkout
             </button>
@@ -109,9 +113,9 @@ function OrderSummary({
             >
                 Continue Shopping
             </button>
-
         </div>
     )
 }
 
 export default OrderSummary
+
