@@ -341,7 +341,7 @@ function OrderDetailPage() {
             type="button"
             onClick={() => setIsCancelModalOpen(true)}
             disabled={cancelMutation.isPending}
-            className="flex items-center justify-center gap-2 rounded-lg border border-red-600 px-8 py-3 text-sm font-semibold text-red-600 transition hover:bg-red-600 hover:text-white disabled:cursor-not-allowed disabled:opacity-50 dark:border-red-500 dark:text-red-400 dark:hover:bg-red-600 dark:hover:text-white"
+            className="inline-flex items-center justify-center font-medium rounded-lg transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-600 px-4 py-2 text-sm "
           >
             <CircleX size={18} />
             Cancel Order
