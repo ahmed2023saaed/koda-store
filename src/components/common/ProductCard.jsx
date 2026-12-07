@@ -2,12 +2,14 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import toast from 'react-hot-toast'
 import RatingStars from './RatingStars'
-import cartStore from '../../store/cartStore'
+// import cartStore from '../../store/cartStore'
+import useAddCartItem from '../../features/cart/hooks/useAddCartItem'
 
 const formatPrice = (n) => `EGP ${Number(n).toLocaleString('en-US')}`
 
 function ProductCard({ product, isWishlisted = false, onToggleWishlist }) {
-  const addToCart = cartStore((state) => state.addToCart)
+  // const addToCart = cartStore((state) => state.addToCart)
+  const addCartMutation = useAddCartItem()
   const [adding, setAdding] = useState(false)
 
   const inStock = product.stock > 0
@@ -18,11 +20,29 @@ function ProductCard({ product, isWishlisted = false, onToggleWishlist }) {
     ? Math.round(((product.price - product.discountPrice) / product.price) * 100)
     : 0
 
+  // const handleAddToCart = async () => {
+  //   if (adding) return
+  //   setAdding(true)
+  //   try {
+  //     await addToCart(product)
+  //     toast.success('Added to cart')
+  //   } catch (err) {
+  //     toast.error(err?.message || 'Could not add to cart')
+  //   } finally {
+  //     setAdding(false)
+  //   }
+  // }
   const handleAddToCart = async () => {
     if (adding) return
+
     setAdding(true)
+
     try {
-      await addToCart(product)
+      await addCartMutation.mutateAsync({
+        productId: product._id,
+        quantity: 1,
+      })
+
       toast.success('Added to cart')
     } catch (err) {
       toast.error(err?.message || 'Could not add to cart')
@@ -30,11 +50,11 @@ function ProductCard({ product, isWishlisted = false, onToggleWishlist }) {
       setAdding(false)
     }
   }
-    const handleToggleWishlist = () => {
-  if (!onToggleWishlist) return
-  onToggleWishlist(product)
-  toast.success(isWishlisted ? 'Removed from wishlist' : 'Added to wishlist')
-}
+  const handleToggleWishlist = () => {
+    if (!onToggleWishlist) return
+    onToggleWishlist(product)
+    toast.success(isWishlisted ? 'Removed from wishlist' : 'Added to wishlist')
+  }
   return (
     <div className="group flex flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg dark:border-slate-700 dark:bg-slate-900">
       <div className={`relative ${inStock ? 'bg-slate-100 dark:bg-slate-800' : 'bg-gray-300 dark:bg-slate-900'}`}>
@@ -49,15 +69,14 @@ function ProductCard({ product, isWishlisted = false, onToggleWishlist }) {
               </span>
             )}
             <button
-         type="button"
-         onClick={handleToggleWishlist}
-         aria-label="Toggle wishlist"
-        className={`flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-white dark:bg-slate-800 text-lg shadow ${
-         isWishlisted ? 'text-red-500' : 'text-gray-400'
-        }`}
->
-  {isWishlisted ? '♥️' : '♡'}
-</button>
+              type="button"
+              onClick={handleToggleWishlist}
+              aria-label="Toggle wishlist"
+              className={`flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-white dark:bg-slate-800 text-lg shadow ${isWishlisted ? 'text-red-500' : 'text-gray-400'
+                }`}
+            >
+              {isWishlisted ? '♥️' : '♡'}
+            </button>
           </div>
         </div>
 
