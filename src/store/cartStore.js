@@ -29,6 +29,12 @@ const cartStore = create(
         const shipping = subtotal > 0 ? 50 : 0;
         return Math.max(subtotal - discount, 0) + shipping;
       },
+      
+      setCart: (cart) =>
+        set({
+          items: cart?.items ?? [],
+          coupon: cart?.coupon ?? null,
+        }),
 
       addToCart: (product, qty = 1) =>
         set((state) => {

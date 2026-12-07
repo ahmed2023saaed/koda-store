@@ -1,48 +1,18 @@
 
-// import api from '../../../services/api'
-
-// // Get the current user's cart
-// export const getCart = async () => {
-//   const response = await api.get('/carts')
-//   return response.data
-// }
-
-// // Update the quantity of a cart item
-// export const updateCartItem = async ({ productId, quantity }) => {
-//   const response = await api.patch('/carts/items', {
-//     productId,
-//     quantity,
-//   })
-
-//   return response.data
-// }
-
-// // Remove a product from the cart
-// export const removeCartItem = async (productId) => {
-//   const response = await api.delete(`/carts/items/${productId}`)
-//   return response.data
-// }
-
-// // Apply a coupon
-// export const applyCoupon = async (code) => {
-//   const response = await api.post('/carts/coupon', {
-//     code,
-//   })
-
-//   return response.data
-// }
-
-// // Remove the applied coupon
-// export const removeCoupon = async () => {
-//   const response = await api.delete('/carts/coupon')
-//   return response.data
-// }
 
 import api from "../../../config/api";
 
 // Get the current user's cart
 export const getCart = () => {
   return api.get("/carts");
+};
+
+// Add an item to the cart
+export const addCartItem = ({ productId, quantity }) => {
+  return api.post("/carts/items", {
+    productId,
+    quantity,
+  });
 };
 
 // Update the quantity of a cart item

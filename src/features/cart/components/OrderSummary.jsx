@@ -14,6 +14,13 @@ function OrderSummary({
             currency: 'EGP',
         }).format(price)
 
+    const formatTax = (price) =>
+        new Intl.NumberFormat('en-EG', {
+            style: 'currency',
+            currency: 'EGP',
+            maximumFractionDigits: 0,
+        }).format(price)
+
     // Free shipping when subtotal is 1,000 EGP or more
     const shipping = subtotal >= 1000 ? 0 : 50
 
@@ -23,7 +30,7 @@ function OrderSummary({
         0
     )
 
-    const tax = discountedSubtotal * 0.14
+    const tax = Math.floor(discountedSubtotal * 0.14)
 
     // Final amount
     const total = discountedSubtotal + shipping + tax
@@ -79,7 +86,7 @@ function OrderSummary({
                     </span>
 
                     <span className="text-sm font-medium text-gray-900 dark:text-white">
-                        {formatPrice(tax)}
+                        {formatTax(tax)}
                     </span>
                 </div>
 
