@@ -6,15 +6,6 @@ export const getMyOrders = async (page = 1, limit = 10) => {
   console.log("MY ORDERS RESPONSE:", res);
 
   const list = [res?.orders, res?.data?.orders, res?.data, res].find(Array.isArray) || [];
-  console.table(
-    list.map((o) => ({
-      id: String(o._id).slice(-8),
-      status: o.status,
-      total: o.totalPrice,
-      items: o.items?.length,
-      date: o.createdAt,
-    }))
-  );
 
   return {
     orders: list,
