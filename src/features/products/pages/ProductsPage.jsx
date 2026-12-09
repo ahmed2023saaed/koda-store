@@ -1,3 +1,4 @@
+import { useSearchParams } from 'react-router-dom'
 import { useState } from 'react'
 import { SlidersHorizontal, X } from 'lucide-react'
 import Filters from '../components/Filters'
@@ -13,7 +14,11 @@ const initialFilters = {
 }
 
 function ProductsPage() {
-  const [filters, setFilters] = useState(initialFilters)
+    const [searchParams] = useSearchParams()
+  const [filters, setFilters] = useState({
+    ...initialFilters,
+    category: searchParams.get('category') || '',
+  })
   const [open, setOpen] = useState(false)
 
   const update = (key, value) =>
