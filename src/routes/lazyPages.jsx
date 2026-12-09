@@ -1,5 +1,5 @@
 import { lazy } from "react";
-
+const HomePage = lazy(() => import("../features/home/pages/HomePage"));
 const Register = lazy(() => import("../features/auth/pages/Register"));
 const VerifyOTP = lazy(() => import("../features/auth/pages/VerifyOTP"));
 const Login = lazy(() => import("../features/auth/pages/Login"));
@@ -21,6 +21,7 @@ const ProfilePage = lazy(() => import("../features/profile/pages/ProfilePage"));
 const NotFound = lazy(() => import("../features/notfound/NotFound"));
 
 export {
+  HomePage,
   Register, VerifyOTP, Login,
   ProductsPage, ProductDetail,
   CartPage, WishlistPage,
