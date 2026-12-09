@@ -6,7 +6,6 @@ import api from "../../../config/api";
 import authStore from "../../../store/authStore";
 import { tokenStorage } from "../../../lib";
 
-
 const USE_MOCK = false;
 
 
@@ -49,19 +48,18 @@ export default function ProfilePage() {
 
   const [loading, setLoading] = useState(!USE_MOCK);
   const [isEditing, setIsEditing] = useState(false);
-  const [badAvatar, setBadAvatar] = useState(""); 
+  const [badAvatar, setBadAvatar] = useState(""); // لينك صورة مش بيتحمّل
   const [form, setForm] = useState({ username: "", phone: "", avatar: "" });
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState({ type: "", text: "" });
 
-  
   const [address, setAddress] = useState(emptyAddress);
   const [addressLoading, setAddressLoading] = useState(false);
   const [mockAddresses, setMockAddresses] = useState([]);
   const addresses = USE_MOCK ? mockAddresses : user?.addresses || [];
 
   const [pwOpen, setPwOpen] = useState(false);
-  const [pwStep, setPwStep] = useState("send"); // "send" ثم "verify"
+  const [pwStep, setPwStep] = useState("send"); 
   const [pwForm, setPwForm] = useState({ otp: "", newPassword: "", confirm: "" });
   const [pwLoading, setPwLoading] = useState(false);
   const [pwEmail, setPwEmail] = useState("");
@@ -189,6 +187,7 @@ export default function ProfilePage() {
       try {
         await api.post("/auth/logout");
       } catch {
+        // Ignore the error: we still log the user out locally
       }
       logout(); 
     }
@@ -212,7 +211,7 @@ export default function ProfilePage() {
     <div className="mx-auto max-w-2xl space-y-4 px-4 py-6 sm:py-8">
       <h1 className="text-xl font-semibold text-slate-900 dark:text-slate-100 sm:text-2xl">My Profile</h1>
 
-
+      {/* بيانات المستخدم */}
       <section className={card}>
         <div className="mb-4 flex items-center gap-3 sm:gap-4">
           <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-slate-500 text-xl text-white sm:h-16 sm:w-16 sm:text-2xl">
@@ -305,6 +304,7 @@ export default function ProfilePage() {
         )}
       </section>
 
+      
       <section className={card}>
         <h2 className="mb-3 flex items-center gap-2 font-semibold text-slate-800 dark:text-slate-100">
           <MapPin className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
