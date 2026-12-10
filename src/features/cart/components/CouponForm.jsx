@@ -25,7 +25,7 @@ function CouponForm({
     }
 
     return (
-        <div className="rounded-xl border border-gray-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900">
+        <div className="rounded-xl border border-gray-200 bg-white p-4 dark:border-slate-700 dark:bg-surface-card">
 
             <div className="mb-4 flex items-center gap-2">
                 <h4 className="text-base font-semibold text-gray-900 dark:text-white">
@@ -72,7 +72,7 @@ function CouponForm({
                             onChange={(event) => setCode(event.target.value)}
                             placeholder="Enter coupon code"
                             disabled={isApplying}
-                            className="min-w-0 flex-1 rounded-lg border border-gray-300 px-3 py-3 text-sm text-slate-700 outline-none transition-colors duration-200 placeholder:text-slate-400 focus:border-brand-600 focus:ring-2 focus:ring-brand-500/20 disabled:cursor-not-allowed dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200 dark:placeholder:text-slate-400"
+                            className="min-w-0 flex-1 rounded-lg border border-gray-300 px-3 py-3 text-sm text-slate-700 outline-none transition-colors duration-200 placeholder:text-slate-400 focus:border-brand-600 focus:ring-2 focus:ring-brand-500/20 disabled:cursor-not-allowed dark:border-slate-600 dark:bg-slate-900 dark:text-slate-200 dark:placeholder:text-slate-400"
                         />
 
                         <button

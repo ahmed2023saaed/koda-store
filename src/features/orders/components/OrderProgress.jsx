@@ -28,7 +28,7 @@ function OrderProgress({ status }) {
   const progressWidth = `${(activeIndex / (stages.length - 1)) * 100}%`;
 
   return (
-    <section className="rounded-xl border border-gray-200 bg-white p-5 dark:border-slate-700 dark:bg-slate-900">
+    <section className="rounded-xl border border-gray-200 bg-white p-5 dark:border-slate-700 dark:bg-surface-card">
       <h3 className="mb-8 text-lg font-bold text-gray-900 dark:text-white">
         Order Progress
       </h3>
@@ -60,7 +60,7 @@ function OrderProgress({ status }) {
                 className="relative flex flex-col items-center"
               >
                 <div
-                  className={`relative z-10 flex h-9 w-9 items-center justify-center rounded-full border-2 bg-white transition dark:bg-slate-900 ${
+                  className={`relative z-10 flex h-9 w-9 items-center justify-center rounded-full border-2 bg-white transition dark:bg-surface-card ${
                     isReached
                       ? "border-blue-700 dark:border-blue-500"
                       : "border-gray-300 dark:border-slate-600"

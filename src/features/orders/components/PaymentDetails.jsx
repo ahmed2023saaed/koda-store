@@ -24,7 +24,7 @@ function PaymentDetails({ paymentMethod, totalPrice, createdAt }) {
     : "Not provided";
 
   return (
-    <section className="rounded-xl border border-gray-200 bg-white p-5 dark:border-slate-700 dark:bg-slate-900">
+    <section className="rounded-xl border border-gray-200 bg-white p-5 dark:border-slate-700 dark:bg-surface-card">
       <h3 className="mb-5 flex items-center gap-2 text-lg font-bold text-gray-900 dark:text-white">
         <CreditCard size={21} className="text-blue-700 dark:text-blue-400" />
         Payment

@@ -30,7 +30,7 @@ function OrderSummary({
         0
     )
 
-    const tax = Math.floor(discountedSubtotal * 0.14)
+    const tax = Math.round(discountedSubtotal * 0.14)
 
     // Final amount
     const total = discountedSubtotal + shipping + tax
@@ -39,7 +39,7 @@ function OrderSummary({
         typeof coupon === 'string' ? coupon : coupon?.code
 
     return (
-        <div className="rounded-xl border border-gray-200 bg-white p-6 dark:border-slate-700 dark:bg-slate-900">
+        <div className="rounded-xl border border-gray-200 bg-white p-6 dark:border-slate-700 dark:bg-surface-card">
             <h3 className="mb-6 text-lg font-bold text-gray-900 dark:text-white">
                 Order Summary
             </h3>
