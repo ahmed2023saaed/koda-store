@@ -23,7 +23,7 @@ function fetchProducts({ pageParam, filters }) {
     if (value !== '' && value != null) params[key] = value
   })
 
-  return api.get('/products', { params })
+  return api.get('/products/search', { params })
 }
 
 function ProductGrid({ filters }) {
