@@ -110,7 +110,7 @@ function OrderDetailPage() {
   const orderNumber = order._id.slice(-8);
 
   return (
-    <div className="mx-auto w-full max-w-5xl bg-slate-50 px-8 py-8 text-gray-900 dark:bg-slate-950 dark:text-slate-100 sm:px-10 md:px-12 lg:px-12">
+    <div className="mx-auto w-full max-w-5xl  px-8 py-8 text-gray-900  dark:text-slate-100 sm:px-10 md:px-12 lg:px-12">
       {/* Page header */}
       <div className="mb-7 flex items-center justify-between gap-6">
         <div>

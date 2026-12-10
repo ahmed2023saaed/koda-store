@@ -1,5 +1,5 @@
+import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { useState } from 'react'
 import { SlidersHorizontal, X } from 'lucide-react'
 import Filters from '../components/Filters'
 import ProductGrid from '../components/ProductGrid'
@@ -14,11 +14,24 @@ const initialFilters = {
 }
 
 function ProductsPage() {
-    const [searchParams] = useSearchParams()
+  const [searchParams] = useSearchParams()
+  const urlSearch = searchParams.get('search') || ''
+  const urlCategory = searchParams.get('category') || ''
+
   const [filters, setFilters] = useState({
     ...initialFilters,
-    category: searchParams.get('category') || '',
+    search: urlSearch,
+    category: urlCategory,
   })
+
+  // Keep filters in sync when the URL changes (navbar search, category links)
+  useEffect(() => {
+    setFilters((prev) => ({ ...prev, search: urlSearch }))
+  }, [urlSearch])
+
+  useEffect(() => {
+    setFilters((prev) => ({ ...prev, category: urlCategory }))
+  }, [urlCategory])
   const [open, setOpen] = useState(false)
 
   const update = (key, value) =>

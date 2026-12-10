@@ -3,12 +3,16 @@ import { Link } from 'react-router-dom'
 import toast from 'react-hot-toast'
 import { Heart, ShoppingCart, Star } from 'lucide-react'
 import useAddCartItem from '../../features/cart/hooks/useAddCartItem'
+import useWishlistStore from '../../store/wishlistStore'
 
 const formatPrice = (n) => `EGP ${Number(n).toLocaleString('en-US')}`
 
 function ProductCard({ product, isWishlisted = false, onToggleWishlist }) {
   const addCartMutation = useAddCartItem()
   const [adding, setAdding] = useState(false)
+  const storedIsWishlisted = useWishlistStore((state) => state.isWishlisted(product._id))
+  const toggleStoredWishlist = useWishlistStore((state) => state.toggleWishlist)
+  const wishlisted = onToggleWishlist ? isWishlisted : storedIsWishlisted
 
   const inStock = product.stock > 0
   const hasDiscount =
@@ -18,6 +22,7 @@ function ProductCard({ product, isWishlisted = false, onToggleWishlist }) {
     ? Math.round(((product.price - product.discountPrice) / product.price) * 100)
     : 0
   const rating = Math.round(product.averageRating || 0)
+  const imageUrl = product.images?.[0]?.url || product.images?.[0] || product.image
 
   const handleAddToCart = async () => {
     if (adding) return
@@ -37,9 +42,9 @@ function ProductCard({ product, isWishlisted = false, onToggleWishlist }) {
   }
 
   const handleToggleWishlist = () => {
-    if (!onToggleWishlist) return
-    onToggleWishlist(product)
-    toast.success(isWishlisted ? 'Removed from wishlist' : 'Added to wishlist')
+    if (onToggleWishlist) onToggleWishlist(product)
+    else toggleStoredWishlist(product)
+    toast.success(wishlisted ? 'Removed from wishlist' : 'Added to wishlist')
   }
 
   return (
@@ -47,7 +52,7 @@ function ProductCard({ product, isWishlisted = false, onToggleWishlist }) {
       <div className="relative aspect-[4/5] overflow-hidden bg-linear-to-br from-slate-50 to-slate-100 dark:from-slate-800 dark:to-slate-900">
         <Link to={`/products/${product._id}`} className="block h-full w-full">
           <img
-            src={product.images?.[0]?.url}
+            src={imageUrl}
             alt={product.name}
             className="h-full w-full object-contain p-4 transition-transform duration-300 group-hover:scale-105 sm:p-6"
           />
@@ -68,12 +73,12 @@ function ProductCard({ product, isWishlisted = false, onToggleWishlist }) {
           onClick={handleToggleWishlist}
           aria-label="Toggle wishlist"
           className={`absolute right-3 top-3 z-10 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full transition-all ${
-            isWishlisted
+            wishlisted
               ? 'bg-red-50 text-red-500 dark:bg-red-900/30'
               : 'bg-white/80 text-slate-500 hover:text-red-500 dark:bg-slate-800/80'
           }`}
         >
-          <Heart className={`h-4 w-4 ${isWishlisted ? 'fill-red-500' : ''}`} />
+          <Heart className={`h-4 w-4 ${wishlisted ? 'fill-red-500' : ''}`} />
         </button>
 
         {!inStock && (
