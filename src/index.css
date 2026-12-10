@@ -12,10 +12,14 @@
   --color-brand-700: #4338ca;
   --color-brand-800: #3730a3;
   --color-brand-900: #312e81;
-  
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-surface-DEFAULT: #f8fafc;
+  --color-surface-dark: #0f172a;
+
+  --font-sans: "Inter", system-ui, sans-serif;
 }
 
+/* Theme-aware surface colors (switch with the .dark class) */
 :root {
   --surface-bg: #f8fafc;
   --surface-card: #ffffff;
@@ -23,9 +27,9 @@
 }
 
 .dark {
-  --surface-bg: #020617;
-  --surface-card: #0f172a;
-  --surface-border: #1e293b;
+  --surface-bg: #0f172a;
+  --surface-card: #1e293b;
+  --surface-border: #334155;
 }
 
 @theme inline {
