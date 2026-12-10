@@ -1,7 +1,6 @@
 
 import { useCallback, useEffect, useState } from "react";
-import { getCheckoutSummary, placeCheckoutOrder } from "../services/checkoutService";
-
+import { getCheckoutSummary, placeCheckoutOrder } from "../service/checkoutService";
 export default function useCheckout() {
   const [summary, setSummary] = useState(null);
   const [loading, setLoading] = useState(true);

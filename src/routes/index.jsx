@@ -5,6 +5,7 @@ import { Loader2 } from "lucide-react";
 import { ROUTES } from "../config/routes";
 import ProtectedRoute from "./protectedRoutes";
 import {
+  HomePage,
   Register, VerifyOTP, Login,
   ProductsPage, ProductDetail,
   CartPage, WishlistPage,
@@ -26,7 +27,7 @@ export default function AppRoutes() {
     <Suspense fallback={<PageFallback />}>
       <Routes>
         {/* Public */}
-        <Route path={ROUTES.HOME} element={<ProductsPage />} />
+        <Route path={ROUTES.HOME} element={<HomePage />} />
         <Route path={ROUTES.PRODUCTS} element={<ProductsPage />} />
         <Route path={ROUTES.PRODUCT_DETAIL} element={<ProductDetail />} />
         <Route path={ROUTES.REGISTER} element={<Register />} />

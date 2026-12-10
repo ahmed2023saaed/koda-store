@@ -7,6 +7,7 @@ import { Layout } from "./components/layout";
 import AppRoutes from "./routes";
 import { Register, VerifyOTP, Login } from "./routes/lazyPages";
 import { useAuthStore } from "./store";
+import ScrollToTop from "./components/common/ScrollToTop";
 
 export default function App() {
   const [authReady, setAuthReady] = useState(false);
@@ -27,8 +28,9 @@ export default function App() {
 
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <Toaster
-        position="top-right"
+        position="top-center"
         toastOptions={{
           duration: 3500,
           style: { background: "#0f172a", color: "#fff", fontSize: "14px", borderRadius: "8px" },

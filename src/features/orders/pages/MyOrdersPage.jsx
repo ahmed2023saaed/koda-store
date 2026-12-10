@@ -10,11 +10,11 @@ const LIMIT = 10;
 // Badge colors, same as the live site
 const STATUS_STYLES = {
   pending:
-    "bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400",
+    "bg-amber-100 dark:bg-amber-800/30 text-amber-700 dark:text-amber-400",
   confirmed: "bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400",
   processing:
     "bg-indigo-100 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-400",
-  shipped: "bg-cyan-100 dark:bg-cyan-900/30 text-cyan-700 dark:text-cyan-400",
+  shipped: "bg-cyan-100 dark:bg-cyan-800/30 text-cyan-700 dark:text-cyan-400",
   delivered:
     "bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400",
   cancelled: "bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400",
@@ -116,7 +116,7 @@ function MyOrdersPage() {
 
       {/* Empty */}
       {!loading && !error && orders.length === 0 && (
-        <div className="flex flex-col items-center rounded-xl border border-surface-border bg-white py-16 text-center dark:border-slate-700 dark:bg-surface-card">
+        <div className="flex flex-col items-center rounded-xl border border-surface-border bg-surface-card py-16 text-center">
           <PackageOpen size={44} className="mb-3 text-slate-400" />
           <p className="font-semibold text-slate-800 dark:text-slate-200">
             No orders yet
@@ -145,7 +145,7 @@ function MyOrdersPage() {
                 <Link
                   key={order._id}
                   to={`/orders/${order._id}`}
-                  className="block bg-white dark:bg-surface-card rounded-xl border border-surface-border dark:border-slate-700 p-5 hover:shadow-md transition-shadow"
+                  className="block bg-surface-card rounded-xl border border-surface-border p-5 hover:shadow-md transition-shadow"
                 >
                   <div className="flex items-center justify-between">
                     <div className="space-y-1">
