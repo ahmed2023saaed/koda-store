@@ -391,7 +391,8 @@ function ProductDetail() {
   const [qty, setQty] = useState(1);
   const [tab, setTab] = useState("description");
   const [adding, setAdding] = useState(false);
-  const [liked, setLiked] = useState(false);
+  const liked = stores.useWishlistStore((state) => state.isWishlisted(id));
+  const toggleWishlist = stores.useWishlistStore((state) => state.toggleWishlist);
 
   useEffect(() => {
     setQty(1);
@@ -555,8 +556,20 @@ function ProductDetail() {
 
             <button
               type="button"
-              onClick={() => setLiked((v) => !v)}
-              aria-label="Add to wishlist"
+              onClick={() =>
+                toggleWishlist({
+                  _id: product.id,
+                  name: product.name,
+                  images: product.images,
+                  price: product.oldPrice ?? product.price,
+                  discountPrice: product.oldPrice && product.oldPrice > product.price ? product.price : undefined,
+                  stock: product.inStock ? product.maxQty : 0,
+                  category: product.category,
+                  averageRating: product.rating,
+                  numReviews: product.reviewCount,
+                })
+              }
+              aria-label={liked ? "Remove from wishlist" : "Add to wishlist"}
               className="shrink-0 rounded-lg border border-red-200 px-3.5 text-red-500 transition-colors hover:bg-red-50 dark:border-red-500/40 dark:hover:bg-red-500/10"
             >
               <Heart className={`h-5 w-5 ${liked ? "fill-red-500" : ""}`} />
