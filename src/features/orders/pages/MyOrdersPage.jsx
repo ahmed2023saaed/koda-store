@@ -125,7 +125,7 @@ function MyOrdersPage() {
             Your orders will show up here after you check out.
           </p>
           <Link
-            to="/shop"
+            to="/products"
             className="rounded-lg bg-brand-600 px-6 py-2 text-sm font-semibold text-white transition hover:opacity-90"
           >
             Browse the shop
