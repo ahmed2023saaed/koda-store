@@ -128,7 +128,7 @@ function CartPage() {
     null;
 
   return (
-    <div className="w-full bg-slate-50 px-6 py-3 text-gray-900 dark:bg-slate-950 dark:text-slate-100 sm:px-8 lg:px-12">
+    <div className="w-full bg-slate-50 px-6 py-3 text-gray-900 dark:bg-slate-900 dark:text-slate-100 sm:px-8 lg:px-12">
       {hasItems && (
         <div className="mb-5">
           <h2 className="mt-4 text-xl font-bold text-gray-900 dark:text-white">
@@ -139,7 +139,7 @@ function CartPage() {
 
       {!hasItems ? (
         <div className="flex min-h-[55vh] flex-col items-center justify-center px-6 text-center">
-          <div className="mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-blue-50 dark:bg-blue-950">
+          <div className="mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-surface-card">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="38"
@@ -150,7 +150,7 @@ function CartPage() {
               strokeWidth="1.5"
               strokeLinecap="round"
               strokeLinejoin="round"
-              className="text-blue-700"
+              className="text-gray-500 dark:text-slate-400"
             >
               <circle cx="9" cy="21" r="1" />
               <circle cx="20" cy="21" r="1" />

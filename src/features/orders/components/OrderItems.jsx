@@ -53,7 +53,7 @@ function OrderItem({ item }) {
 
 function OrderItems({ items = [] }) {
   return (
-    <section className="rounded-xl border border-gray-200 bg-white p-6 dark:border-slate-700 dark:bg-slate-900">
+    <section className="rounded-xl border border-gray-200 bg-white p-6 dark:border-slate-700 dark:bg-surface-card">
       <h3 className="mb-2 flex items-center gap-2 text-lg font-bold text-gray-900 dark:text-white">
         <Package size={21} className="text-blue-700 dark:text-blue-400" />
         Items
