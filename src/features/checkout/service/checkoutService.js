@@ -1,27 +1,46 @@
 
-const API_BASE = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
+import api from "../../../config/api";
 
-async function request(path, options = {}) {
-  const response = await fetch(`${API_BASE}/api${path}`, {
-    credentials: "include",
-    headers: {
-      "Content-Type": "application/json",
-      ...(options.headers || {}),
-    },
-    ...options,
+const toNumber = (value) => Number(value) || 0;
+
+export const getCheckoutSummary = async () => {
+  const cart = await api.get("/carts");
+  const items = (cart?.items || []).map((item) => {
+    const product = item.product && typeof item.product === "object" ? item.product : {};
+    const price = toNumber(item.price ?? product.price);
+    const quantity = toNumber(item.quantity ?? item.qty ?? 1);
+
+    return {
+      product: {
+        _id: product._id ?? item.productId ?? item.product,
+        name: item.name ?? product.name ?? "Product",
+        image: item.image ?? product.image ?? product.images?.[0]?.url ?? product.images?.[0] ?? "",
+      },
+      quantity,
+      lineTotal: price * quantity,
+    };
   });
 
-  const data = await response.json().catch(() => ({}));
-  if (!response.ok) {
-    throw new Error(data.message || "Something went wrong. Please try again.");
-  }
-  return data;
-}
+  const subtotal = toNumber(cart?.subtotal) || items.reduce((total, item) => total + item.lineTotal, 0);
+  const discount = toNumber(cart?.discountAmount ?? cart?.discount);
+  const shippingCost = subtotal >= 1000 ? 0 : 50;
+  const tax = subtotal * 0.14;
 
-export const getCheckoutSummary = () => request("/checkout");
+  return {
+    items,
+    subtotal,
+    discount,
+    shippingCost,
+    taxRate: 0.14,
+    tax,
+    total: Math.max(subtotal + shippingCost + tax - discount, 0),
+    currency: "EGP",
+  };
+};
 
-export const placeCheckoutOrder = (payload) =>
-  request("/checkout/place-order", {
-    method: "POST",
-    body: JSON.stringify(payload),
+export const placeCheckoutOrder = ({ shippingAddress, paymentMethod, notes }) =>
+  api.post("/orders", {
+    shippingAddress,
+    paymentMethod,
+    customerNote: notes,
   });

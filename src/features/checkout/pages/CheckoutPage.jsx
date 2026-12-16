@@ -2,10 +2,10 @@
 
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import ShippingAddress from "../components/ShippingAddress";
-import PaymentMethod from "../components/PaymentMethod";
-import OrderNotes from "../components/OrderNotes";
-import OrderSummary from "../components/OrderSummary";
+import ShippingAddress from "../components/shippingAddress";
+import PaymentMethod from "../components/paymentMethod";
+import OrderNotes from "../components/orderNotes";
+import OrderSummary from "../components/orderSummary";
 import useCheckout from "../hooks/useCheckout";
 
 const initialAddress = {
@@ -21,7 +21,7 @@ export default function CheckoutPage() {
   const navigate = useNavigate();
   const { summary, loading, submitting, error, setError, submitOrder } = useCheckout();
   const [shippingAddress, setShippingAddress] = useState(initialAddress);
-  const [paymentMethod, setPaymentMethod] = useState("cash_on_delivery");
+  const [paymentMethod, setPaymentMethod] = useState("cash");
   const [notes, setNotes] = useState("");
   const [fieldErrors, setFieldErrors] = useState({});
 
@@ -50,7 +50,7 @@ export default function CheckoutPage() {
 
     try {
       const result = await submitOrder({ shippingAddress, paymentMethod, notes });
-      navigate("/order-success", { state: { order: result.order } });
+      navigate(`/order-success/${result.order._id}`, { state: { order: result.order } });
     } catch {
       // The hook exposes the API error in the page.
     }
@@ -79,7 +79,6 @@ export default function CheckoutPage() {
               summary={summary}
               loading={loading}
               submitting={submitting}
-              onPlaceOrder={() => {}}
             />
           </div>
         </form>

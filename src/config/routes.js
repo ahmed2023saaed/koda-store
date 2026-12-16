@@ -8,7 +8,7 @@ export const ROUTES = {
   CART: "/cart",
   WISHLIST: "/wishlist",
   CHECKOUT: "/checkout",
-  ORDER_SUCCESS: "/orders/:id/success",
+  ORDER_SUCCESS: "/order-success/:id",
   PROFILE: "/profile",
   MY_ORDERS: "/orders",
   ORDER_DETAIL: "/orders/:id",

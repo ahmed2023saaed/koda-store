@@ -1,7 +1,7 @@
 
 
 export default function PaymentMethod({ value, onChange }) {
-  const selected = value === "cash_on_delivery";
+  const selected = value === "cash";
   return (
     <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
       <h2 className="mb-5 flex items-center gap-2 text-base font-semibold text-slate-800">
@@ -13,9 +13,9 @@ export default function PaymentMethod({ value, onChange }) {
         <input
           type="radio"
           name="paymentMethod"
-          value="cash_on_delivery"
+          value="cash"
           checked={selected}
-          onChange={() => onChange("cash_on_delivery")}
+          onChange={() => onChange("cash")}
           className="h-4 w-4 accent-violet-600"
         />
         <span className="flex h-10 w-10 items-center justify-center rounded-full bg-violet-100 text-lg text-violet-600">▣</span>

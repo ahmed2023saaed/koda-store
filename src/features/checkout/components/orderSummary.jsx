@@ -6,7 +6,7 @@ const money = (amount, currency = "EGP") =>
     maximumFractionDigits: 2,
   }).format(Number(amount || 0));
 
-export default function OrderSummary({ summary, loading, submitting, onPlaceOrder }) {
+export default function OrderSummary({ summary, loading, submitting }) {
   const items = summary?.items || [];
   return (
     <aside className="h-fit rounded-xl border border-slate-200 bg-white p-5 shadow-sm lg:sticky lg:top-6">
@@ -41,6 +41,11 @@ export default function OrderSummary({ summary, loading, submitting, onPlaceOrde
         <div className="flex justify-between text-slate-600">
           <span>Subtotal</span><span>{money(summary?.subtotal, summary?.currency)}</span>
         </div>
+        {summary?.discount > 0 && (
+          <div className="flex justify-between text-emerald-600">
+            <span>Discount</span><span>-{money(summary.discount, summary.currency)}</span>
+          </div>
+        )}
         <div className="flex justify-between text-slate-600">
           <span>Shipping</span><span>{summary?.shippingCost ? money(summary.shippingCost, summary.currency) : "Free"}</span>
         </div>
@@ -57,7 +62,6 @@ export default function OrderSummary({ summary, loading, submitting, onPlaceOrde
         type="submit"
         form="checkout-form"
         disabled={loading || submitting || !items.length}
-        onClick={onPlaceOrder}
         className="mt-5 w-full rounded-lg bg-violet-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-violet-700 disabled:cursor-not-allowed disabled:opacity-50"
       >
         {submitting ? "Placing Order..." : "Place Order"}
