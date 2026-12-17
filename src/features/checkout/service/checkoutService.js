@@ -24,7 +24,9 @@ export const getCheckoutSummary = async () => {
   const subtotal = toNumber(cart?.subtotal) || items.reduce((total, item) => total + item.lineTotal, 0);
   const discount = toNumber(cart?.discountAmount ?? cart?.discount);
   const shippingCost = subtotal >= 1000 ? 0 : 50;
-  const tax = subtotal * 0.14;
+  // const tax = subtotal * 0.14;
+  const taxableAmount = Math.max(subtotal - discount, 0);
+  const tax = taxableAmount * 0.14;
 
   return {
     items,

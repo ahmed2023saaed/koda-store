@@ -18,6 +18,9 @@ import {
 import api from "../../../config/api";
 import * as stores from "../../../store";
 import ProductCard from "../../../components/common/ProductCard";
+import useWishlist from "../../wishlist/hooks/useWishlist";
+import useAddWishlistItem from "../../wishlist/hooks/useAddWishlistItem";
+import useRemoveWishlistItem from "../../wishlist/hooks/useRemoveWishlistItem";
 
 /* ---------- API paths (change here if your backend differs) ---------- */
 
@@ -69,8 +72,8 @@ function normalizeProduct(raw) {
     typeof p.inStock === "boolean"
       ? p.inStock
       : stock === undefined
-      ? true
-      : Number(stock) > 0;
+        ? true
+        : Number(stock) > 0;
 
   const reviews = Array.isArray(p.reviews) ? p.reviews : [];
 
@@ -100,11 +103,10 @@ function Stars({ value = 0, size = "w-5 h-5" }) {
       {[1, 2, 3, 4, 5].map((i) => (
         <Star
           key={i}
-          className={`${size} ${
-            i <= Math.round(value)
-              ? "fill-amber-400 text-amber-400"
-              : "fill-slate-200 text-slate-200 dark:fill-slate-600 dark:text-slate-600"
-          }`}
+          className={`${size} ${i <= Math.round(value)
+            ? "fill-amber-400 text-amber-400"
+            : "fill-slate-200 text-slate-200 dark:fill-slate-600 dark:text-slate-600"
+            }`}
         />
       ))}
     </div>
@@ -123,11 +125,10 @@ function StarPicker({ value, onChange }) {
           className="p-0.5"
         >
           <Star
-            className={`h-6 w-6 transition-colors ${
-              i <= value
-                ? "fill-amber-400 text-amber-400"
-                : "fill-slate-200 text-slate-200 dark:fill-slate-600 dark:text-slate-600"
-            }`}
+            className={`h-6 w-6 transition-colors ${i <= value
+              ? "fill-amber-400 text-amber-400"
+              : "fill-slate-200 text-slate-200 dark:fill-slate-600 dark:text-slate-600"
+              }`}
           />
         </button>
       ))}
@@ -204,11 +205,10 @@ function Gallery({ images, name }) {
               key={src + i}
               type="button"
               onClick={() => setActive(i)}
-              className={`h-16 w-16 shrink-0 overflow-hidden rounded-lg border-2 bg-white p-1 dark:bg-surface-card ${
-                i === active
-                  ? "border-brand-600"
-                  : "border-surface-border dark:border-slate-700"
-              }`}
+              className={`h-16 w-16 shrink-0 overflow-hidden rounded-lg border-2 bg-white p-1 dark:bg-surface-card ${i === active
+                ? "border-brand-600"
+                : "border-surface-border dark:border-slate-700"
+                }`}
             >
               <img src={src} alt="" className="h-full w-full object-contain" />
             </button>
@@ -391,8 +391,27 @@ function ProductDetail() {
   const [qty, setQty] = useState(1);
   const [tab, setTab] = useState("description");
   const [adding, setAdding] = useState(false);
-  const liked = stores.useWishlistStore((state) => state.isWishlisted(id));
-  const toggleWishlist = stores.useWishlistStore((state) => state.toggleWishlist);
+  // const liked = stores.useWishlistStore((state) => state.isWishlisted(id));
+  // const toggleWishlist = stores.useWishlistStore((state) => state.toggleWishlist);
+  const user = stores.useAuthStore((state) => state.user);
+  const isAuthenticated = stores.useAuthStore(
+    (state) => state.isAuthenticated
+  );
+
+  const userId = user?._id ?? user?.id;
+
+  const { data: wishlistData } = useWishlist(
+    isAuthenticated ? userId : null
+  );
+
+  const addWishlistMutation = useAddWishlistItem();
+  const removeWishlistMutation = useRemoveWishlistItem();
+
+  const wishlistProducts = wishlistData?.wishlist?.products ?? [];
+
+  const liked = wishlistProducts.some(
+    (item) => String(item._id) === String(id)
+  );
 
   useEffect(() => {
     setQty(1);
@@ -429,6 +448,27 @@ function ProductDetail() {
   }
 
   const product = normalizeProduct(data);
+  const handleToggleWishlist = () => {
+    if (!isAuthenticated) {
+      toast.error("Please log in to manage your wishlist.");
+      return;
+    }
+
+    const mutation = liked ? removeWishlistMutation : addWishlistMutation;
+
+    mutation.mutate(product.id, {
+      onSuccess: () => {
+        toast.success(
+          liked ? "Removed from wishlist" : "Added to wishlist"
+        );
+      },
+      onError: (error) => {
+        toast.error(
+          error?.data?.message || error?.message || "Couldn't update wishlist"
+        );
+      },
+    });
+  };
   const refreshProduct = () =>
     queryClient.invalidateQueries({ queryKey: ["product", id] });
 
@@ -489,11 +529,10 @@ function ProductDetail() {
               ({reviewCount})
             </span>
             <span
-              className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${
-                product.inStock
-                  ? "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400"
-                  : "bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400"
-              }`}
+              className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${product.inStock
+                ? "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400"
+                : "bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400"
+                }`}
             >
               {product.inStock ? "In Stock" : "Out of Stock"}
             </span>
@@ -550,25 +589,13 @@ function ProductDetail() {
               {!product.inStock
                 ? "Out of Stock"
                 : adding
-                ? "Adding..."
-                : "Add to Cart"}
+                  ? "Adding..."
+                  : "Add to Cart"}
             </button>
 
             <button
               type="button"
-              onClick={() =>
-                toggleWishlist({
-                  _id: product.id,
-                  name: product.name,
-                  images: product.images,
-                  price: product.oldPrice ?? product.price,
-                  discountPrice: product.oldPrice && product.oldPrice > product.price ? product.price : undefined,
-                  stock: product.inStock ? product.maxQty : 0,
-                  category: product.category,
-                  averageRating: product.rating,
-                  numReviews: product.reviewCount,
-                })
-              }
+              onClick={handleToggleWishlist}
               aria-label={liked ? "Remove from wishlist" : "Add to wishlist"}
               className="shrink-0 rounded-lg border border-red-200 px-3.5 text-red-500 transition-colors hover:bg-red-50 dark:border-red-500/40 dark:hover:bg-red-500/10"
             >
@@ -589,11 +616,10 @@ function ProductDetail() {
               key={t.key}
               type="button"
               onClick={() => setTab(t.key)}
-              className={`-mb-px border-b-2 pb-3 text-sm font-medium transition-colors ${
-                tab === t.key
-                  ? "border-brand-600 text-brand-600 dark:text-brand-500"
-                  : "border-transparent text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200"
-              }`}
+              className={`-mb-px border-b-2 pb-3 text-sm font-medium transition-colors ${tab === t.key
+                ? "border-brand-600 text-brand-600 dark:text-brand-500"
+                : "border-transparent text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200"
+                }`}
             >
               {t.label}
             </button>

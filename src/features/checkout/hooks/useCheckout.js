@@ -1,7 +1,19 @@
 
+
+
 import { useCallback, useEffect, useState } from "react";
-import { getCheckoutSummary, placeCheckoutOrder } from "../service/checkoutService";
+import { useQueryClient } from "@tanstack/react-query";
+
+import {
+  getCheckoutSummary,
+  placeCheckoutOrder,
+} from "../service/checkoutService";
+
+import cartStore from "../../../store/cartStore";
+
 export default function useCheckout() {
+  const queryClient = useQueryClient();
+
   const [summary, setSummary] = useState(null);
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
@@ -10,6 +22,7 @@ export default function useCheckout() {
   const refreshSummary = useCallback(async () => {
     setLoading(true);
     setError("");
+
     try {
       const data = await getCheckoutSummary();
       setSummary(data);
@@ -20,13 +33,30 @@ export default function useCheckout() {
     }
   }, []);
 
-  useEffect(() => { refreshSummary(); }, [refreshSummary]);
+  useEffect(() => {
+    refreshSummary();
+  }, [refreshSummary]);
 
   const submitOrder = async (payload) => {
     setSubmitting(true);
     setError("");
+
     try {
-      return await placeCheckoutOrder(payload);
+      const result = await placeCheckoutOrder(payload);
+
+      // Clear the TanStack Query cart cache
+      queryClient.setQueryData(["cart"], (currentCart) => ({
+        ...currentCart,
+        items: [],
+        subtotal: 0,
+        discountAmount: 0,
+        coupon: null,
+      }));
+
+      // Clear the Zustand cart store
+      cartStore.getState().clearCart();
+
+      return result;
     } catch (err) {
       setError(err.message);
       throw err;
@@ -35,5 +65,13 @@ export default function useCheckout() {
     }
   };
 
-  return { summary, loading, submitting, error, setError, submitOrder, refreshSummary };
+  return {
+    summary,
+    loading,
+    submitting,
+    error,
+    setError,
+    submitOrder,
+    refreshSummary,
+  };
 }
