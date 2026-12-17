@@ -40,13 +40,14 @@ export default function App() {
       />
 
       <Routes>
-        {/* Auth — full screen, no Layout */}
-        <Route path={ROUTES.REGISTER} element={<Register />} />
-        <Route path={ROUTES.VERIFY_OTP} element={<VerifyOTP />} />
-        <Route path={ROUTES.LOGIN} element={<Login />} />
+       
+
 
         {/* App — wrapped in Layout */}
         <Route element={<Layout authReady={authReady} />}>
+          <Route path={ROUTES.REGISTER} element={<Register />} />
+          <Route path={ROUTES.VERIFY_OTP} element={<VerifyOTP />} />
+          <Route path={ROUTES.LOGIN} element={<Login />} />
           <Route path="*" element={<AppRoutes />} />
         </Route>
       </Routes>

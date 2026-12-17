@@ -13,7 +13,7 @@ import {
 
 import logo from "../../assets/KodaLogo.png";
 import { useAuthStore, useCartStore, useUiStore } from "../../store";
-import useWishlistStore from "../../store/wishlistStore";
+import useWishlist from "../../features/wishlist/hooks/useWishlist";
 import { ROUTES } from "../../config/routes";
 
 const navLinks = [
@@ -30,10 +30,9 @@ const badgeClass =
   "absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-indigo-600 px-1 text-[10px] font-bold text-white";
 
 const pillClass = ({ isActive }) =>
-  `whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition-all ${
-    isActive
-      ? "bg-indigo-600 text-white shadow-sm"
-      : "text-slate-600 hover:bg-white hover:text-indigo-600 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-indigo-400"
+  `whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition-all ${isActive
+    ? "bg-indigo-600 text-white shadow-sm"
+    : "text-slate-600 hover:bg-white hover:text-indigo-600 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-indigo-400"
   }`;
 
 // Search field (input + X). Escape or X closes it.
@@ -57,9 +56,8 @@ function SearchBox({
         onChange={(e) => onChange(e.target.value)}
         onKeyDown={(e) => e.key === "Escape" && onClear()}
         placeholder="Search..."
-        className={`rounded-full border-0 bg-transparent px-3 py-1.5 text-sm text-slate-700 outline-none focus:ring-0 dark:text-slate-200 ${
-          fill ? "min-w-0 flex-1" : "w-36 sm:w-40"
-        }`}
+        className={`rounded-full border-0 bg-transparent px-3 py-1.5 text-sm text-slate-700 outline-none focus:ring-0 dark:text-slate-200 ${fill ? "min-w-0 flex-1" : "w-36 sm:w-40"
+          }`}
       />
       <button
         type="button"
@@ -85,7 +83,16 @@ export default function Navbar() {
   const { mobileNavOpen, toggleMobileNav, closeMobileNav } = useUiStore();
   const theme = useUiStore((s) => s.theme);
   const toggleTheme = useUiStore((s) => s.toggleTheme);
-  const wishlistCount = useWishlistStore((s) => s.products.length);
+  
+  const userId = user?._id ?? user?.id;
+
+  const { data: wishlistData } = useWishlist(
+    isAuthenticated ? userId : null
+  );
+
+  const wishlistCount = isAuthenticated
+    ? wishlistData?.wishlist?.products?.length ?? 0
+    : 0;
 
   const profileTo = isAuthenticated ? ROUTES.PROFILE : ROUTES.LOGIN;
   const profileLabel = isAuthenticated
